@@ -1,0 +1,47 @@
+services:
+  tts:
+    build:
+      context: ./services/tts
+      args:
+        VOICE_TTS_ENABLED_LANGS: ${VOICE_TTS_ENABLED_LANGS:-en}
+    environment:
+      VOICE_TTS_ENABLED_LANGS: ${VOICE_TTS_ENABLED_LANGS:-en}
+      VOICE_TTS_API_KEY: ${VOICE_TTS_API_KEY:-}
+      VOICE_TTS_CORS_ORIGINS: ${VOICE_TTS_CORS_ORIGINS:-http://localhost:3000}
+      VOICE_TTS_PREWARM: ${VOICE_TTS_PREWARM:-1}
+    volumes:
+      - tts_models:/opt/models
+    ports:
+      - "8002:8002"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8002/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+    depends_on:
+      tts:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NEXT_PUBLIC_VOICE_LANGS: ${NEXT_PUBLIC_VOICE_LANGS:-en}
+      VOICE_ENABLED_LANGS: ${NEXT_PUBLIC_VOICE_LANGS:-en}
+      VOICE_TTS_URL: http://tts:8002
+      VOICE_TTS_API_KEY: ${VOICE_TTS_API_KEY:-}
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  tts_models:
