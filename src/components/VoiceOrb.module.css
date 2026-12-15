@@ -1,0 +1,141 @@
+.scene {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scene :where(span),
+.scene ::before,
+.scene ::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.scene,
+.surface,
+.axis,
+.rotor,
+.orbit,
+.flight {
+  transform-style: preserve-3d;
+}
+
+.sphere {
+  inset: 2%;
+  isolation: isolate;
+  box-shadow: 0 7px 14px -5px #a000235e, 0 2px 4px #20051a4d;
+}
+
+.surface::before {
+  content: "";
+  background:
+    radial-gradient(ellipse 52% 22% at 61% 91%, #ff7950, #ff152670 54%, transparent),
+    radial-gradient(circle at 31% 24%, #ffcfad, #ff5247 17%, #ed0717 36%, #a40020 55%, #3d021a 72%, #140d20 86%);
+}
+
+.axis {
+  transform: rotateZ(18deg) rotateX(-41deg);
+}
+
+.rotor {
+  transform: rotateZ(28deg);
+}
+
+.band {
+  background: radial-gradient(closest-side, transparent 74%, #46011d69 89%, #ff6964 94%, #ffe5ca 96%, #ff5143 98%, transparent);
+}
+
+.band:nth-child(1) {
+  transform: translateY(-36%) rotateX(90deg) scale(0.694);
+  opacity: 0.7;
+}
+
+.band:nth-child(2) {
+  transform: translateY(-17%) rotateX(90deg) scale(0.94);
+  background: radial-gradient(closest-side, transparent 59%, #6d001426 70%, #370117be 85%, #ff644c 89%, #fff9eb 92%, #ffbeb1 95%, #fc251d 98%, transparent);
+}
+
+.band:nth-child(3) {
+  transform: translateY(8%) rotateX(90deg) scale(0.987);
+}
+
+.band:nth-child(4) {
+  transform: translateY(27.5%) rotateX(90deg) scale(0.835);
+  opacity: 0.64;
+}
+
+.sphere::after {
+  content: "";
+  transform: rotate(-32deg);
+  background:
+    radial-gradient(ellipse 20% 7% at 49% 11%, white 2%, #fff7ecc7 36%, transparent),
+    radial-gradient(ellipse 32% 16% at 49% 15%, #fffff790, transparent),
+    radial-gradient(ellipse 13% 4% at 64% 93%, #ffded4c4, transparent),
+    radial-gradient(closest-side, transparent 78%, #2b01172b 88%, #ffd2c87a 97%, #ffefe3da),
+    linear-gradient(177deg, transparent 38%, #3e001427 56%, #0d081e87 76%, transparent 94%);
+  box-shadow: inset 0 1px 1px #fff9ef, inset 0 -1px 2px #cddefac2;
+}
+
+.orbit {
+  inset: -12%;
+  transform: rotateZ(-31deg) rotateX(66deg);
+}
+
+.flight {
+  transform: rotateZ(-48deg);
+}
+
+.flight::before {
+  content: "";
+  background: conic-gradient(#fff, #bc354a 2%, #ffd3ba66 20%, #ff6358 35%, white 50%, #ffd9cd 52%, #bb345f99 72%, #ffa782 88%, white);
+  mask-image: radial-gradient(closest-side, transparent 94%, black 96%, black 98%, transparent);
+}
+
+.star {
+  inset: 1.5% auto auto 50%;
+  translate: -50% -50%;
+  transform: rotateZ(48deg) rotateX(-66deg);
+  width: 6%;
+  aspect-ratio: 1;
+  background: #fff3db;
+  box-shadow: 0 0 3px 1px #ffb6aa, 0 0 6px 2px #f72c42;
+}
+
+.star:last-child {
+  top: 98.5%;
+  width: 9%;
+  background: radial-gradient(circle at 40% 33%, white 24%, #fff4eb 41%, #ffa992 67%, #a61235);
+  box-shadow: 0 0 4px 1px #fff3d8, 0 0 9px 2px #ff3645;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rotor {
+    animation: revolve 5.6s linear infinite;
+  }
+
+  .flight,
+  .star {
+    animation: orbit 3.6s linear infinite;
+  }
+
+  .star {
+    animation-direction: reverse;
+  }
+
+  .scene[data-paused] * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes revolve {
+  from { rotate: y 0turn; }
+  to { rotate: y 1turn; }
+}
+
+@keyframes orbit {
+  from { rotate: 0turn; }
+  to { rotate: 1turn; }
+}
