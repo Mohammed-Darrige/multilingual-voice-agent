@@ -26,6 +26,7 @@ export function encodeModelRequest(payload: unknown): string {
 }
 
 export function redactText(text: string, _lang: VoiceLocale): string {
+  void _lang;
   let out = String(text || "").replace(/[ـ\p{Cf}]/gu, "").replace(CONTACT_RE, "");
   const redacted = buildRedactedPattern();
   if (redacted) {

@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore synthetic test fixtures"
+paths = [
+  '''^tests/''',
+  '''^services/tts/test_server\.py$''',
+]
